@@ -1,0 +1,21 @@
+sendgrid.env
+node_modules
+dist
+images/*
+uploads/user-files/*
+uploads/user-images/*
+uploads/owner-truck-img-doc/*
+uploads/shipper-id-img/*
+uploads/images/*
+invoice.pdf
+coverage
+.idea
+# dotenv environment variables file
+.env
+.env.test
+desktop.ini
+junit.*
+globalConfig.json
+# Visual Studio Code
+.vscode/*
+dump.rdb
