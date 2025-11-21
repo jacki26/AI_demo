@@ -1,0 +1,66 @@
+{
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/1.pdf": {
+    "digest": "943ddbd03aa6f10d381939483e2725e9eeb3cecd",
+    "chunk_ids": [
+      "4b340a436dad0d3be2add1ca35fb7df4bd5135cd"
+    ]
+  },
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/2.pdf": {
+    "digest": "5a0012300c8eb7e004b7d466a959771e12bd1649",
+    "chunk_ids": [
+      "77d05aaaf800b9e8571ebf3e855a8e042b25245f"
+    ]
+  },
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/3.pdf": {
+    "digest": "89f943b45063abec8e301d5a4c4b971ef40e4b0f",
+    "chunk_ids": [
+      "0ad76c1e0cdeb481b8bb92bee62a41ed0529480c"
+    ]
+  },
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/Introduction.pdf": {
+    "digest": "892bd6660dbcc1d840e260fd500a0c62bf0f4779",
+    "chunk_ids": [
+      "29a15e23ea3a692473b2dee6ef82d8a297a8f4a0"
+    ]
+  },
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/Github Branching Strategy Documentation.pdf": {
+    "digest": "ad7fc4cfa4aa76a4ea29a1df5ff4aacfa951afdb",
+    "chunk_ids": [
+      "4673c912af8d1eeeba1a413bcbf87cea8c734ec7",
+      "e518900391210abd7dc2d32d2f988850bab36633"
+    ]
+  },
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/Github Branching Strategy Documentation.txt": {
+    "digest": "60bd9645c42a3c228a39a1540ceac518f2bce9cc",
+    "chunk_ids": [
+      "36800959d2358bfcc2f7dfed354d2d341f3b1aad",
+      "fd313d4359acf78d94c2c25e5a366a48adf2b6ee"
+    ]
+  },
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/~$thub Branching Strategy Documentation.txt": {
+    "digest": "200ca6bc5bea2479c6bcce6d3cd8e9396cf7cefd",
+    "chunk_ids": [
+      "e25cf217b747b55f7b46cf7fc07fda692778c2fc"
+    ]
+  },
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/.cache/200ca6bc5bea2479c6bcce6d3cd8e9396cf7cefd.txt": {
+    "digest": "2aa6c1c4c364045275517ba6eee97622773bea0e",
+    "chunk_ids": [
+      "8341b399ab41192119bbbd5eaad6d50ded6c50de"
+    ]
+  },
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/.cache/60bd9645c42a3c228a39a1540ceac518f2bce9cc.txt": {
+    "digest": "fe1ea66789d60c4b6704e0e21e29662aa08205b6",
+    "chunk_ids": [
+      "69031c58f6e287733f778ac2f20d03c6ad944412",
+      "eb90f4de42f7e661ad9171994f0f1a580e8a394e"
+    ]
+  },
+  "C:/Users/ADMIN/Desktop/ai/company_ai_agent/data/.cache/ad7fc4cfa4aa76a4ea29a1df5ff4aacfa951afdb.txt": {
+    "digest": "349dcad34a69720c4c4a2d72d58b25048d7c3a32",
+    "chunk_ids": [
+      "2052ee68ece42c96b15f3f0c97b72c57778ec4e6",
+      "5ceeeac856ef14758e938884c1e25a0ac0d88854"
+    ]
+  }
+}

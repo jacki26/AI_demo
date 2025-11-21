@@ -1,0 +1,106 @@
+Github Branching Strategy Documentation
+
+Overview
+This document outlines the branching strategy for our repository to ensure code quality, streamlined development, and safe deployment across different environments. The strategy emphasizes isolated feature development, structured integration, and proper handling of hotfixes.
+
+Branch Structure
+dev
+(Development Branch)
+* Developers must test their changes thoroughly in their feature branches before merging into dev.
+* Acts as the integration branch where completed features are combined and verified.
+
+qa
+(Quality Assurance Branch)
+* Code from dev is merged into qa through asingle PRwhen a release candidate is ready for QA testing.
+* Represents the staging environment.
+* No direct development happens here; it is strictly for testing validated features.
+
+prod
+(Production Branch)
+* All newfeature branchesmust be created from the prod branch.
+* Code from qa is merged into prod through asingle PRpost successful QA validation.
+* Represents the live production environment.
+* Only thoroughly tested and stable code reaches this branch.
+Hotfix Handling (hotfix/*)
+* If abug is reported in production:
+o Create a branch from prod (e.g., hotfix/bug-description).
+o Fix the issue.
+o Raise PRs targetingdev ? qa ? prodto ensure consistency across all branches.
+
+Branch Naming Conventions
+Branch Type
+Naming Convention
+Example
+Feature
+feature/<short-description>
+feature/login-api
+Hotfix
+hotfix/<short-description>
+hotfix/null-pointer-exception
+QA Merge
+merge/dev-to-qa/<release-tag>
+merge/dev-to-qa/v1.0.3
+Prod Merge
+merge/qa-to-prod/<release-tag>
+merge/qa-to-prod/v1.0.3
+Bugs
+bugfix/<short-description>
+bugfix/sign-up-issues
+
+Pull Request Guidelines
+PR Submission Checklist
+* Ensure the branch is up to date with the target branch.
+* Confirm all changes are tested locally.
+* Add ameaningful title and summaryexplaining:
+o What the feature/fix is.
+o Why it is needed.
+o Any special instructions or dependencies.
+* Attach related issue/ticket ID if applicable.
+* Verify that linting and tests (if available) pass successfully.
+PR Review Process
+* Every PRmust be reviewed by at least two reviewers.
+o At least one human reviewer is required.
+o You may useGitHub Copilotas a secondary reviewer, butdo not blindly follow suggestions. Validate Copilots feedback before applying.
+* Address all comments and suggestions before merging.
+* Use squash commits when merging for a clean history.
+
+Release Flow Summary
+             feature/*  
+                ?  
+             [merge]
+                ?  
+               dev  
+                ?  
+      [single PR merge]  
+                ?  
+               qa  
+                ?  
+      [single PR merge]  
+                ?  
+              prod
+
+Example Workflow for Feature Development
+1. Create branch: git checkout -b feature/payment-integration prod
+2. Develop and test locally.
+3. Open PR to dev with a detailed summary.
+4. Get at least two reviewers (one can be Copilot).
+5. Merge to dev.
+6. During release:
+o Create PR from dev ? qa.
+o After QA testing, create PR from qa ? prod.
+
+Example Workflow for a Hotfix
+1. Create hotfix branch from prod:
+git checkout -b hotfix/crash-on-start prod
+2. Apply fix and test locally.
+3. Raise PRs in order:
+o hotfix/crash-on-start ? dev
+o hotfix/crash-on-start ? qa
+o hotfix/crash-on-start ? prod
+Best Practices
+* Avoid long-running branches; merge frequently.
+* Do not commit directly to dev, qa, or prod.
+* Always pull the latest changes before creating a new branch.
+* Keep PRs small and focusedideally under 300 lines.
+* Keep communication openflag potential blockers or doubts in the PR description.
+

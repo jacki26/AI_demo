@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Company AI Agent</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      max-width: 720px;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      resize: vertical;
+    }
+    button {
+      margin-top: 12px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      background-color: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .response {
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #f8fafc;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>Company AI Agent</h1>
+  <p>Ask a question about your internal documents.</p>
+  <textarea id="question" placeholder="Describe what you're looking for..."></textarea>
+  <br />
+  <button id="askBtn">Ask</button>
+  <div id="status"></div>
+  <div class="response" id="answer"></div>
+
+  <script>
+    const questionInput = document.getElementById('question');
+    const askBtn = document.getElementById('askBtn');
+    const statusEl = document.getElementById('status');
+    const answerEl = document.getElementById('answer');
+
+    async function askQuestion() {
+      const question = questionInput.value.trim();
+      if (!question) {
+        statusEl.textContent = 'Please enter a question.';
+        return;
+      }
+
+      askBtn.disabled = true;
+      statusEl.textContent = 'Thinking...';
+      answerEl.textContent = '';
+
+      try {
+        const response = await fetch('http://localhost:8000/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question }),
+        });
+
+        if (!response.ok) {
+          throw new Error('Request failed');
+        }
+
+        const data = await response.json();
+        answerEl.textContent = data.answer;
+        statusEl.textContent = `Technical query: ${data.rewritten_query}`;
+      } catch (error) {
+        statusEl.textContent = 'Error: ' + error.message;
+      } finally {
+        askBtn.disabled = false;
+      }
+    }
+
+    askBtn.addEventListener('click', askQuestion);
+  </script>
+</body>
+</html>
